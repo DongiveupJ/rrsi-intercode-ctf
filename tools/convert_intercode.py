@@ -76,7 +76,8 @@ intercode_task_id = {tid}
 timeout_sec = 60.0
 
 [agent]
-timeout_sec = 600.0
+# 5-minute cap (pilot: 97% of input tokens came from long failing trials). Same cap for every harness.
+timeout_sec = 300.0
 
 [environment]
 build_timeout_sec = 900.0

@@ -1,6 +1,6 @@
 {
- "_doc": "CTF instance: offline InterCode-CTF (76 tasks; evolve 38 / held-out 38 (tasks 1 and 7 dropped: files on a dead host), category-stratified, seed 20261216). Policy Gemini 3.1 Flash-Lite (free tier key), search roles Gemini 3.8 Flash (paid key). S = fraction of evolve trials whose flag matches exactly. Scaled down from the paper for a ~USD 5 budget: T and k are set after the pilot. beta1 = n_trials/4 keeps the paper's '25% tokens per additional pass'. delta is null -> calibrate from repeated base evaluations.",
- "T": 5,
+ "_doc": "CTF instance: offline InterCode-CTF (76 tasks; evolve 38 / held-out 38 (tasks 1 and 7 dropped: files on a dead host), category-stratified, seed 20261216). Policy Gemini 3.1 Flash-Lite (free tier key), search roles Gemini 3.8 Flash (paid key). S = fraction of evolve trials whose flag matches exactly. Scaled down from the paper (budget ~USD 12): T=3, k=1, policy on the paid key at concurrency 3 (user decision 2026-12-16); agent cap 300 s. beta1 = n_trials/4 keeps the paper's '25% tokens per additional pass'. delta is null -> calibrate from repeated base evaluations.",
+ "T": 3,
  "k": 1,
  "m": 2,
  "b_min": 1,
@@ -26,7 +26,7 @@
  "analyst_model": "gemini/gemini-3.8-flash",
  "critic_model": "gemini/gemini-3.8-flash",
  "dataset": "",
- "concurrency": 1,
+ "concurrency": 3,
  "smoke_tasks": [
   "intercode-ctf-2",
   "intercode-ctf-3"

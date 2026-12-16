@@ -19,3 +19,10 @@ python3 rrsi.py --domain ctf baseline
 python3 rrsi.py --domain ctf run
 python3 rrsi.py --domain ctf heldout --label base --ref <base commit>
 ```
+
+## Running from a standalone repo
+
+RRSI drafts candidates in git worktrees of the repository that contains `rrsi.py` and expects
+`domains/` at the worktree root. Because `rrsi/` is a subdirectory here, the search runs from a
+standalone copy (`~/rrsi-run`, `git init` at the outer commit); its `evolve/ctf` branch is the
+edit history and is exported back under `results/` at the end.

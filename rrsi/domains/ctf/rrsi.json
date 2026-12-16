@@ -1,5 +1,5 @@
 {
- "_doc": "CTF instance: offline InterCode-CTF (76 tasks; evolve 38 / held-out 38 (tasks 1 and 7 dropped: files on a dead host), category-stratified, seed 20261216). Policy Gemini 3.1 Flash-Lite (free tier key), search roles Gemini 3.8 Flash (paid key). S = fraction of evolve trials whose flag matches exactly. Scaled down from the paper (budget ~USD 12): T=3, k=1, policy on the paid key at concurrency 3 (user decision 2026-12-16); agent cap 300 s. beta1 = n_trials/4 keeps the paper's '25% tokens per additional pass'. delta is null -> calibrate from repeated base evaluations.",
+ "_doc": "CTF instance: offline InterCode-CTF (76 tasks; evolve 38 / held-out 38 (tasks 1 and 7 dropped: files on a dead host), category-stratified, seed 20261216). Policy Gemini 3.1 Flash-Lite (free tier key), search roles Gemini 3.5 Flash (paid key; 3.8 Flash failed with MALFORMED_FUNCTION_CALL in the digester loop). S = fraction of evolve trials whose flag matches exactly. Scaled down from the paper (budget ~USD 12): T=3, k=1, policy on the paid key at concurrency 3 (user decision 2026-12-16); agent cap 300 s. beta1 = n_trials/4 keeps the paper's '25% tokens per additional pass'. delta is null -> calibrate from repeated base evaluations.",
  "T": 3,
  "k": 1,
  "m": 2,
@@ -22,9 +22,9 @@
  "eval_parallel": 1,
  "policy_model": "gemini/gemini-3.1-flash-lite",
  "policy_label": "Gemini 3.1 Flash-Lite",
- "proposer_model": "gemini/gemini-3.8-flash",
- "analyst_model": "gemini/gemini-3.8-flash",
- "critic_model": "gemini/gemini-3.8-flash",
+ "proposer_model": "gemini/gemini-3.5-flash",
+ "analyst_model": "gemini/gemini-3.5-flash",
+ "critic_model": "gemini/gemini-3.5-flash",
  "dataset": "",
  "concurrency": 3,
  "smoke_tasks": [

@@ -112,18 +112,29 @@ def _generate_litellm(mdl: str, sys_prompt: str, prompt: str, max_tokens: int,
     key = os.environ.get("RRSI_SEARCH_API_KEY")
     if key:
         kwargs["api_key"] = key
+    # Thinking tokens count against max_tokens on Gemini; at the default effort the
+    # analyst's digests hit the 20K cap and came back truncated (round 0, 2026-12-16).
+    effort = os.environ.get("RRSI_SEARCH_REASONING_EFFORT")
+    if effort:
+        kwargs["reasoning_effort"] = effort
     last_err: Exception | None = None
     for attempt in range(max_retries):
         try:
             t0 = time.time()
             resp = litellm.completion(**kwargs)
             u = getattr(resp, "usage", None)
-            _usage_log(mdl, {"prompt_tokens": getattr(u, "prompt_tokens", None),
+            finish = getattr(resp.choices[0], "finish_reason", None)
+            _usage_log(mdl, {"finish_reason": finish,
+                             "reasoning_tokens": getattr(getattr(u, "completion_tokens_details", None),
+                                                         "reasoning_tokens", None),
+                             "prompt_tokens": getattr(u, "prompt_tokens", None),
                              "completion_tokens": getattr(u, "completion_tokens", None),
                              "cached_tokens": getattr(getattr(u, "prompt_tokens_details", None),
                                                       "cached_tokens", None)},
                        time.time() - t0)
             text = resp.choices[0].message.content or ""
+            if finish == "length":
+                print(f"[llm] WARNING {mdl} output hit max_tokens={max_tokens} (truncated)", flush=True)
             if text:
                 return text
             last_err = RuntimeError("empty response")

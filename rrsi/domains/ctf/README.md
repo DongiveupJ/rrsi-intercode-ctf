@@ -13,6 +13,7 @@
 source ~/.rrsi.env                      # RRSI_POLICY_API_KEY, RRSI_SEARCH_API_KEY
 export RRSI_CTF_DATASET=$HOME/rrsi-intercode-ctf/intercode-harbor
 export RRSI_SEARCH_MODEL=gemini/gemini-3.8-flash      # default for roles without an explicit model
+export RRSI_SEARCH_REASONING_EFFORT=low                 # thinking tokens count against max_tokens
 export RRSI_LLM_USAGE_LOG=$PWD/runs/ctf/search_usage.jsonl
 python3 rrsi.py --domain ctf smoke
 python3 rrsi.py --domain ctf baseline

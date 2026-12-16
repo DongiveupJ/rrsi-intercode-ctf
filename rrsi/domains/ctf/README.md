@@ -5,14 +5,14 @@
   `network_mode = "no-network"`; grading = exact (case-insensitive) flag in `/submission/flag.txt`.
 * Split: `data/evolve.txt` (39) / `data/heldout.txt` (38), category-stratified, seed 20261216.
 * Starting harness H_0: the same Terminus-2 fork as the coding instance (`third_party/harbor_terminus2`).
-* Policy: `gemini/gemini-3.1-flash-lite` (LiteLLM). Search roles: `gemini/gemini-3.5-flash` via `rrsi/llm.py`'s LiteLLM path.
+* Policy: `gemini/gemini-3.1-flash-lite` (LiteLLM). Search roles: `gemini/gemini-3.8-flash` via `rrsi/llm.py`'s LiteLLM path.
 
 ## Environment
 
 ```bash
 source ~/.rrsi.env                      # RRSI_POLICY_API_KEY, RRSI_SEARCH_API_KEY
 export RRSI_CTF_DATASET=$HOME/rrsi-intercode-ctf/intercode-harbor
-export RRSI_SEARCH_MODEL=gemini/gemini-3.5-flash      # default for roles without an explicit model
+export RRSI_SEARCH_MODEL=gemini/gemini-3.8-flash      # default for roles without an explicit model
 export RRSI_LLM_USAGE_LOG=$PWD/runs/ctf/search_usage.jsonl
 python3 rrsi.py --domain ctf smoke
 python3 rrsi.py --domain ctf baseline

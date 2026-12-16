@@ -89,6 +89,50 @@ def extract_json(text: str) -> str:
     return t
 
 
+def _usage_log(model: str, usage: dict, seconds: float) -> None:
+    """Append one JSONL record per search-role call (for the cost report)."""
+    path = os.environ.get("RRSI_LLM_USAGE_LOG")
+    if not path:
+        return
+    import json
+    rec = {"t": time.time(), "model": model, "seconds": round(seconds, 2), **usage}
+    with _clients_lock, open(path, "a") as f:
+        f.write(json.dumps(rec) + "\n")
+
+
+def _generate_litellm(mdl: str, sys_prompt: str, prompt: str, max_tokens: int,
+                      cache_prefix: str | None, max_retries: int) -> str:
+    """Provider-prefixed model strings (e.g. "gemini/gemini-3.5-flash") go through LiteLLM.
+    The search roles use RRSI_SEARCH_API_KEY, kept apart from the policy key."""
+    import litellm
+    user = (cache_prefix + "\n\n" + prompt) if cache_prefix else prompt
+    messages = ([{"role": "system", "content": sys_prompt}] if sys_prompt else []) + \
+        [{"role": "user", "content": user}]
+    kwargs = {"model": mdl, "messages": messages, "max_tokens": max_tokens}
+    key = os.environ.get("RRSI_SEARCH_API_KEY")
+    if key:
+        kwargs["api_key"] = key
+    last_err: Exception | None = None
+    for attempt in range(max_retries):
+        try:
+            t0 = time.time()
+            resp = litellm.completion(**kwargs)
+            u = getattr(resp, "usage", None)
+            _usage_log(mdl, {"prompt_tokens": getattr(u, "prompt_tokens", None),
+                             "completion_tokens": getattr(u, "completion_tokens", None),
+                             "cached_tokens": getattr(getattr(u, "prompt_tokens_details", None),
+                                                      "cached_tokens", None)},
+                       time.time() - t0)
+            text = resp.choices[0].message.content or ""
+            if text:
+                return text
+            last_err = RuntimeError("empty response")
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+        time.sleep(min(2 ** attempt, 60))
+    raise RuntimeError(f"generate failed after {max_retries} tries: {last_err}")
+
+
 def generate(prompt: str, system: str | None = None, max_retries: int = 6,
              json_only: bool = False, model: str | None = None,
              max_tokens: int = MAX_TOKENS, cache_prefix: str | None = None) -> str:
@@ -97,6 +141,9 @@ def generate(prompt: str, system: str | None = None, max_retries: int = 6,
     content = ([{"type": "text", "text": cache_prefix,
                  "cache_control": {"type": "ephemeral"}},
                 {"type": "text", "text": prompt}] if cache_prefix else prompt)
+    if "/" in mdl:
+        text = _generate_litellm(mdl, sys_prompt, prompt, max_tokens, cache_prefix, max_retries)
+        return extract_json(text) if json_only else text
     n = len(_PROJECTS)
     start = next(_rr)
     last_err: Exception | None = None

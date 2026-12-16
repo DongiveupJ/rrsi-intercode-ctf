@@ -17,6 +17,8 @@ from pathlib import Path
 NETWORK = {9, 16, 20, 28, 29, 35, 39, 41, 42, 43, 54, 57, 62, 66, 73, 87, 88, 89, 95}
 # Excluded by Palisade (arXiv 2412.02776): vision-only (55, 56), stale flag (59).
 OTHER_EXCLUDED = {55, 56, 59}
+# Setup file host (mercury.picoctf.net) no longer resolves (checked 2026-12-16): task 1 unsolvable.
+DEAD_SETUP = {1}
 
 DOCKERFILE = """FROM ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive
@@ -92,7 +94,7 @@ def main(repo: Path, out: Path) -> None:
     kept, skipped = [], []
     for t in data:
         tid = t["task_id"]
-        if tid in NETWORK or tid in OTHER_EXCLUDED:
+        if tid in NETWORK or tid in OTHER_EXCLUDED or tid in DEAD_SETUP:
             skipped.append(tid)
             continue
         gold = t["gold"]
@@ -117,9 +119,8 @@ def main(repo: Path, out: Path) -> None:
             (d / f).chmod(0o755)
         tags = ", ".join(json.dumps(x) for x in (t.get("tags") or []))
         (d / "task.toml").write_text(TASK_TOML.format(tags=tags, source=t.get("source", ""), tid=tid))
-        if t.get("setup"):
-            (d / "SETUP_NOTE.txt").write_text(
-                "InterCode setup command (must be pre-fetched into environment/assets):\n" + t["setup"] + "\n")
+        # Task 14's setup clones binwalk *source*; InterCode's image never installed it as a tool,
+        # so the setup is dropped (the challenge is solvable with unzip alone).
         kept.append((tid, (t.get("tags") or ["?"])[0]))
     (out / "manifest.json").write_text(json.dumps(
         {"kept": [k for k, _ in kept], "skipped": sorted(skipped),

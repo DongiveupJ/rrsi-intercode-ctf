@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# WSL setup: the user is in the docker group, so no sudo.
+exec /usr/bin/docker "$@"

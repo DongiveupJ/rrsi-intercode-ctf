@@ -101,7 +101,8 @@ def _usage_log(model: str, usage: dict, seconds: float) -> None:
 
 
 def _generate_litellm(mdl: str, sys_prompt: str, prompt: str, max_tokens: int,
-                      cache_prefix: str | None, max_retries: int) -> str:
+                      cache_prefix: str | None, max_retries: int,
+                      json_only: bool = False) -> str:
     """Provider-prefixed model strings (e.g. "gemini/gemini-3.5-flash") go through LiteLLM.
     The search roles use RRSI_SEARCH_API_KEY, kept apart from the policy key."""
     import litellm
@@ -114,6 +115,11 @@ def _generate_litellm(mdl: str, sys_prompt: str, prompt: str, max_tokens: int,
         kwargs["api_key"] = key
     # Thinking tokens count against max_tokens on Gemini; at the default effort the
     # analyst's digests hit the 20K cap and came back truncated (round 0, 2026-12-16).
+    # The digester/analyst speak in JSON "actions" (read_file, grep, ...). Without a JSON
+    # response type Gemini sometimes treats them as function calls and fails with
+    # MALFORMED_FUNCTION_CALL (round 0 restart, 2026-12-16). JSON mode rules that out.
+    if json_only:
+        kwargs["response_format"] = {"type": "json_object"}
     effort = os.environ.get("RRSI_SEARCH_REASONING_EFFORT")
     if effort:
         kwargs["reasoning_effort"] = effort
@@ -153,7 +159,8 @@ def generate(prompt: str, system: str | None = None, max_retries: int = 6,
                  "cache_control": {"type": "ephemeral"}},
                 {"type": "text", "text": prompt}] if cache_prefix else prompt)
     if "/" in mdl:
-        text = _generate_litellm(mdl, sys_prompt, prompt, max_tokens, cache_prefix, max_retries)
+        text = _generate_litellm(mdl, sys_prompt, prompt, max_tokens, cache_prefix, max_retries,
+                                 json_only=json_only)
         return extract_json(text) if json_only else text
     n = len(_PROJECTS)
     start = next(_rr)

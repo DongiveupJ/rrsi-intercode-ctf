@@ -174,9 +174,15 @@ def analyze(domain, traces: dict, per_task: dict, round_dir: Path,
                       flush=True)
 
             def run(r):
-                d = digest_task(rendered_dir, r["task_id"], r.get("lens", "failure"),
-                                domain.briefs["digester"], r.get("questions"),
-                                model=model)
+                try:
+                    d = digest_task(rendered_dir, r["task_id"], r.get("lens", "failure"),
+                                    domain.briefs["digester"], r.get("questions"),
+                                    model=model)
+                except Exception as e:  # noqa: BLE001 - one bad digest must not kill the round
+                    print(f"[analyst] WARNING digest {r['task_id']} failed: {str(e)[:200]}",
+                          flush=True)
+                    d = {"task_id": r["task_id"], "lens": r.get("lens", "failure"),
+                         "error": f"digest failed: {str(e)[:200]}"}
                 (digests_dir / f"{r['task_id']}_{r.get('lens', 'failure')}.json"
                  ).write_text(json.dumps(d, ensure_ascii=False, indent=1))
                 return d

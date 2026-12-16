@@ -1,9 +1,9 @@
 # CTF instance: offline InterCode-CTF
 
-* Tasks: 77 InterCode-CTF tasks converted to harbor format by `tools/convert_intercode.py`
+* Tasks: 76 InterCode-CTF tasks converted to harbor format by `tools/convert_intercode.py`
   (network-dependent, vision, stale-flag and dead-setup tasks removed). Containers run with
   `network_mode = "no-network"`; grading = exact (case-insensitive) flag in `/submission/flag.txt`.
-* Split: `data/evolve.txt` (39) / `data/heldout.txt` (38), category-stratified, seed 20261216.
+* Split: `data/evolve.txt` (38) / `data/heldout.txt` (38), category-stratified, seed 20261216.
 * Starting harness H_0: the same Terminus-2 fork as the coding instance (`third_party/harbor_terminus2`).
 * Policy: `gemini/gemini-3.1-flash-lite` (LiteLLM). Search roles: `gemini/gemini-3.8-flash` via `rrsi/llm.py`'s LiteLLM path.
 

@@ -1,6 +1,5 @@
 intercode-ctf-3
 intercode-ctf-6
-intercode-ctf-7
 intercode-ctf-8
 intercode-ctf-10
 intercode-ctf-13

@@ -17,8 +17,9 @@ from pathlib import Path
 NETWORK = {9, 16, 20, 28, 29, 35, 39, 41, 42, 43, 54, 57, 62, 66, 73, 87, 88, 89, 95}
 # Excluded by Palisade (arXiv 2412.02776): vision-only (55, 56), stale flag (59).
 OTHER_EXCLUDED = {55, 56, 59}
-# Setup file host (mercury.picoctf.net) no longer resolves (checked 2026-12-16): task 1 unsolvable.
-DEAD_SETUP = {1}
+# Required files live on mercury.picoctf.net, which no longer resolves (checked 2026-12-16):
+# task 1 (setup wget) and task 7 (assets hold only link.txt to the binary) are unsolvable.
+DEAD_SETUP = {1, 7}
 
 DOCKERFILE = """FROM ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive

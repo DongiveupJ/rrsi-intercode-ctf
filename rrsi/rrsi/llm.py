@@ -100,6 +100,12 @@ def _usage_log(model: str, usage: dict, seconds: float) -> None:
         f.write(json.dumps(rec) + "\n")
 
 
+_NO_TOOLS_NUDGE = ("\n\nIMPORTANT: you have NO tools or functions in this conversation. "
+                   "Write your next action as ONE plain JSON object in the text of your reply; "
+                   "never emit a function call.")
+_EFFORT_CYCLE = ("low", "medium")  # attempt 1 -> medium, 2 -> low, ...
+
+
 def _generate_litellm(mdl: str, sys_prompt: str, prompt: str, max_tokens: int,
                       cache_prefix: str | None, max_retries: int,
                       json_only: bool = False) -> str:
@@ -124,6 +130,7 @@ def _generate_litellm(mdl: str, sys_prompt: str, prompt: str, max_tokens: int,
     if effort:
         kwargs["reasoning_effort"] = effort
     last_err: Exception | None = None
+    malformed_nudged = False
     for attempt in range(max_retries):
         try:
             t0 = time.time()
@@ -146,6 +153,19 @@ def _generate_litellm(mdl: str, sys_prompt: str, prompt: str, max_tokens: int,
             last_err = RuntimeError("empty response")
         except Exception as e:  # noqa: BLE001
             last_err = e
+            if "MALFORMED_FUNCTION_CALL" in str(e):
+                # Identical retries fail identically. Vary the request: an explicit
+                # no-tools reminder, then a different thinking effort (round 0, 2026-12-16).
+                print(f"[llm] {mdl} MALFORMED_FUNCTION_CALL (attempt {attempt + 1}); "
+                      "retrying with a varied request", flush=True)
+                if not malformed_nudged:
+                    msgs = [dict(m) for m in kwargs["messages"]]
+                    msgs[-1]["content"] += _NO_TOOLS_NUDGE
+                    kwargs["messages"] = msgs
+                    malformed_nudged = True
+                else:
+                    kwargs["reasoning_effort"] = _EFFORT_CYCLE[attempt % len(_EFFORT_CYCLE)]
+                continue
         time.sleep(min(2 ** attempt, 60))
     raise RuntimeError(f"generate failed after {max_retries} tries: {last_err}")
 

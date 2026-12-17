@@ -1,0 +1,24 @@
+[
+ {
+  "variant": "A",
+  "admissible": false,
+  "reason": "below noise-adjusted floor: S' 0.7105 < S* 0.7895 - delta 0.0526",
+  "S": 0.7105263157894737,
+  "C": 37417.68421052631,
+  "delta_S": -0.07894736842105265,
+  "delta_C": 0.5412427957756173,
+  "novelty": 0,
+  "guards": []
+ },
+ {
+  "variant": "B",
+  "admissible": false,
+  "reason": "cost rule failed: gain -0.0263 within delta 0.0526; shaped 0.0*dS - 15.0*dC + 0.5*nu = -28.1698 <= 0 (nu=0)",
+  "S": 0.7631578947368421,
+  "C": 69870.65789473684,
+  "delta_S": -0.02631578947368418,
+  "delta_C": 1.8779880526671213,
+  "novelty": 0,
+  "guards": []
+ }
+]

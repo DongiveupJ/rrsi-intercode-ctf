@@ -1,0 +1,7 @@
+{
+ "verdict": "accept",
+ "reasons": [
+  "The edit cleans up prompt text associated with skill injection without introducing any anti-patterns, leaks, or safety regressions."
+ ],
+ "risk_notes": []
+}

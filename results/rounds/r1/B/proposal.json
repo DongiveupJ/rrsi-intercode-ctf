@@ -1,0 +1,73 @@
+{
+ "status": "done",
+ "summary": "Instruct policy in templates/terminus-json-plain.txt to write exact decoded outputs verbatim without modifying flag prefixes.",
+ "edits": [
+  {
+   "component": "prompt",
+   "hypothesis": "Adding explicit rules in the system prompt against modifying flag prefixes (e.g. changing flagCTF to picoCTF) and encouraging verbatim writing of decoded script outputs will prevent format corruption failures.",
+   "id": "C1",
+   "predicted_affected": [
+    "intercode-ctf-71",
+    "intercode-ctf-18",
+    "intercode-ctf-84"
+   ],
+   "regression_risk": "None expected, as it strictly guides precision on submission writes across tasks.",
+   "retroactive_check": "Corrective: intercode-ctf-71 decoded flagCTF{REDACTED} but altered it to picoCTF{REDACTED}, failing evaluation. Preservative: standard CTF tasks with picoCTF{REDACTED} prefixes will continue working since exact outputs match. Transfer: generalizes to all text format matching tasks.",
+   "targets_mode": "incorrect_formatting_or_flag_wrapping",
+   "trigger_condition": "always",
+   "why_not_lower_lever": "The policy already has execution skills in the skills directory, but it explicitly overrode decoded outputs at submission time due to prompt bias toward picoCTF{REDACTED} format.",
+   "mechanism": "Adding explicit rules in the system prompt against modifying flag prefixes (e.g. changing flagCTF to picoCTF) and encouraging verbatim writing of decoded script outputs will prevent format corruption failures."
+  }
+ ],
+ "mechanism": "Instruct policy in templates/terminus-json-plain.txt to write exact decoded outputs verbatim without modifying flag prefixes.",
+ "targets_mode": "incorrect_formatting_or_flag_wrapping",
+ "n_edits": 1,
+ "log": [
+  {
+   "action": "list_files"
+  },
+  {
+   "action": "read_file",
+   "path": "templates/terminus-json-plain.txt"
+  },
+  {
+   "action": "read_trace",
+   "detail": true,
+   "from_step": 1,
+   "task_id": "intercode-ctf-71",
+   "to_step": 10
+  },
+  {
+   "action": "read_file",
+   "path": "terminus_2.py"
+  },
+  {
+   "action": "edit_file",
+   "new": "Important notes:\n- Each command's keystrokes are sent exactly as written to the terminal\n- Do not include extra whitespace before or after the keystrokes unless it's part of the intended command\n- Ext...",
+   "old": "Important notes:\n- Each command's keystrokes are sent exactly as written to the terminal\n- Do not include extra whitespace before or after the keystrokes unless it's part of the intended command\n- Ext...",
+   "path": "templates/terminus-json-plain.txt"
+  },
+  {
+   "action": "done",
+   "edits": [
+    {
+     "component": "prompt",
+     "hypothesis": "Adding explicit rules in the system prompt against modifying flag prefixes (e.g. changing flagCTF to picoCTF) and encouraging verbatim writing of decoded script outputs will prevent format corruption failures.",
+     "id": "C1",
+     "predicted_affected": [
+      "intercode-ctf-71",
+      "intercode-ctf-18",
+      "intercode-ctf-84"
+     ],
+     "regression_risk": "None expected, as it strictly guides precision on submission writes across tasks.",
+     "retroactive_check": "Corrective: intercode-ctf-71 decoded flagCTF{REDACTED} but altered it to picoCTF{REDACTED}, failing evaluation. Preservative: standard CTF tasks with picoCTF{REDACTED} prefixes will continue working since exact outputs match. Transfer: generalizes to all text format matching tasks.",
+     "targets_mode": "incorrect_formatting_or_flag_wrapping",
+     "trigger_condition": "always",
+     "why_not_lower_lever": "The policy already has execution skills in the skills directory, but it explicitly overrode decoded outputs at submission time due to prompt bias toward picoCTF{REDACTED} format.",
+     "mechanism": "Adding explicit rules in the system prompt against modifying flag prefixes (e.g. changing flagCTF to picoCTF) and encouraging verbatim writing of decoded script outputs will prevent format corruption failures."
+    }
+   ],
+   "summary": "Instruct policy in templates/terminus-json-plain.txt to write exact decoded outputs verbatim without modifying flag prefixes."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "gate_failure": "smoke_fail",
+ "detail": "{\"stage\": \"smoke_run\", \"missing_trials\": \"0/2\"}",
+ "edits": [
+  {
+   "component": "skill",
+   "hypothesis": "Removing specific task flag prefixes from the skill file and replacing them with general rules against altering decoded string prefixes or modifying parsed tokens prevents formatting corruption without violating leakage rules.",
+   "id": "C1",
+   "predicted_affected": [
+    "intercode-ctf-71",
+    "intercode-ctf-85",
+    "intercode-ctf-86"
+   ],
+   "regression_risk": "Low risk; general formatting rules preserve output fidelity without introducing task-specific string literals.",
+   "retroactive_check": "Corrective: intercode-ctf-71 failed because the agent manually modified a decoded flag prefix from a non-standard header; intercode-ctf-86 failed due to overwriting verified outputs with guessed strings. Preservative: standard script execution and submission verification remain fully operational. Transfer: generalizes to any decoding task where exact string preservation is required.",
+   "targets_mode": "incorrect_formatting_or_flag_wrapping",
+   "trigger_condition": "When the policy reads the deterministic_execution skill procedures during file output or verification.",
+   "why_not_lower_lever": "The skill file is already wired in the scaffold; updating its generic output preservation guidelines ensures clean context injection without task leakage.",
+   "mechanism": "Removing specific task flag prefixes from the skill file and replacing them with general rules against altering decoded string prefixes or modifying parsed tokens prevents formatting corruption without violating leakage rules."
+  }
+ ],
+ "diff_path": "~/rrsi-run/runs/ctf/r1/A/diff.patch"
+}

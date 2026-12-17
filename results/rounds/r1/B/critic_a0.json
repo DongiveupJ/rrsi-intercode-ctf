@@ -1,0 +1,9 @@
+{
+ "verdict": "reject",
+ "reasons": [
+  "LEAKAGE / TASK-SPECIALIZATION: The prompt addition explicitly mentions specific task domain flag prefixes ('flagCTF{', 'picoCTF{') and task-identifying details in the system template."
+ ],
+ "risk_notes": [
+  "Hardcoding specific flag format examples like 'flagCTF{' and 'picoCTF{' introduces task suite domain leaks into the harness system instructions."
+ ]
+}

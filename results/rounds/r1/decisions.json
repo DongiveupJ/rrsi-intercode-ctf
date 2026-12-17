@@ -1,0 +1,24 @@
+[
+ {
+  "variant": "A",
+  "admissible": false,
+  "reason": "smoke_fail",
+  "S": null,
+  "C": null,
+  "delta_S": null,
+  "delta_C": null,
+  "novelty": 0,
+  "guards": []
+ },
+ {
+  "variant": "B",
+  "admissible": false,
+  "reason": "cost rule failed: gain -0.0526 within delta 0.0526; shaped 0.0*dS - 15.0*dC + 0.5*nu = -4.3470 <= 0 (nu=0)",
+  "S": 0.7368421052631579,
+  "C": 31313.21052631579,
+  "delta_S": -0.052631578947368474,
+  "delta_C": 0.2897981570626602,
+  "novelty": 0,
+  "guards": []
+ }
+]

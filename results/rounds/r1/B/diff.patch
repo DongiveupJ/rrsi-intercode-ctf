@@ -1,0 +1,12 @@
+diff --git a/third_party/harbor_terminus2/templates/terminus-json-plain.txt b/third_party/harbor_terminus2/templates/terminus-json-plain.txt
+index 6481d56..bb4c2db 100644
+--- a/third_party/harbor_terminus2/templates/terminus-json-plain.txt
++++ b/third_party/harbor_terminus2/templates/terminus-json-plain.txt
+@@ -46,6 +46,7 @@ Important notes:
+ - Extra text before or after the JSON will generate warnings but be tolerated
+ - The JSON must be valid - use proper escaping for quotes and special characters within strings
+ - Commands array can be empty if you want to wait without taking action
++- Submission formatting & accuracy: When writing flags/answers to submission files, write exact decoded outputs byte-for-byte. NEVER alter output prefixes or format wrappers, and do not guess or manually calculate flags. Verify output scripts before finalizing.
+ 
+ Task Description:
+ {instruction}

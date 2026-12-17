@@ -1,0 +1,9 @@
+{
+ "verdict": "reject",
+ "reasons": [
+  "Leakage / Task-Specialization: The diff introduces explicit references to specific task/CTF flag prefixes (`flagCTF{` and `picoCTF{`) to prevent specific failure cases from intercode-ctf-71."
+ ],
+ "risk_notes": [
+  "Hardcoding specific flag prefixes like `flagCTF{` vs `picoCTF{` leaks domain knowledge/task specifics from the benchmark tasks into the skill prompts."
+ ]
+}

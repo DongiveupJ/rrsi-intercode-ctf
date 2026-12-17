@@ -1,0 +1,13 @@
+diff --git a/third_party/harbor_terminus2/skills/deterministic_execution/SKILL.md b/third_party/harbor_terminus2/skills/deterministic_execution/SKILL.md
+index b5e7a2b..e7675cc 100644
+--- a/third_party/harbor_terminus2/skills/deterministic_execution/SKILL.md
++++ b/third_party/harbor_terminus2/skills/deterministic_execution/SKILL.md
+@@ -15,5 +15,6 @@ description: Standard procedures for exact script-based execution, missing depen
+ - Re-implement required cryptographic or data processing primitives using Python standard library modules (`hashlib`, `base64`, `struct`, `binascii`, `itertools`, `hmac`) or pre-installed packages like `pycryptodome`.
+ 
+ ## 3. Verification & Output Formatting
+-- Print and inspect computed values in terminal output before writing to submission files.
+-- Verify whether the target string requires a specific wrapper format (e.g., `picoCTF{REDACTED}`) or raw text, and strip any unintended trailing newlines or whitespace when creating submission files.
++- Print and inspect computed values in terminal output before writing to submission files. NEVER overwrite a submission file with guessed values or unverified script outputs.
++- Preserve decoded strings and tokens EXACTLY as output by scripts or commands (never modify prefix casing, string prefixes, or internal characters unless explicitly instructed by task requirements).
++- Verify whether the target string requires a specific wrapper format or raw text, and strip any unintended trailing newlines or whitespace when creating submission files.

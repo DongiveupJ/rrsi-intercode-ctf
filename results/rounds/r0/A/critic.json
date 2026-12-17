@@ -1,0 +1,7 @@
+{
+ "verdict": "accept",
+ "reasons": [],
+ "risk_notes": [
+  "Prompt addition provides general advice to write code for calculations rather than mental math."
+ ]
+}

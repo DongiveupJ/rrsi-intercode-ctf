@@ -1,0 +1,25 @@
+{
+ "commit": "23f110f",
+ "branch": "ctf/r2B",
+ "edits": [
+  {
+   "component": "prompt",
+   "hypothesis": "prune: remove skill machinery (and associated prompt reinforcement) which produced zero gain (delta_S=0.0) in incumbent trial t=0 and is listed in COMPONENTS TO PRUNE.",
+   "id": "C1",
+   "predicted_affected": [
+    "intercode-ctf-74",
+    "intercode-ctf-82",
+    "intercode-ctf-85",
+    "intercode-ctf-86"
+   ],
+   "regression_risk": "None expected; skill had 0.0 delta_S gain in incumbent round t=0.",
+   "retroactive_check": "Corrective: removing ineffective prompt text and skill injection reduces token consumption and context clutter. Preservative: agent retains full capability to run standard shell scripts and commands without skill disclosure overhead. Transfer: reduces context noise across all terminal tasks.",
+   "targets_mode": "skill component pruning",
+   "trigger_condition": "always (pruning candidate machinery from incumbent)",
+   "why_not_lower_lever": "The component is listed in COMPONENTS TO PRUNE for having no strictly improving edit in the recent window; removing it is a structural cleanup edit.",
+   "mechanism": "prune: remove skill machinery (and associated prompt reinforcement) which produced zero gain (delta_S=0.0) in incumbent trial t=0 and is listed in COMPONENTS TO PRUNE."
+  }
+ ],
+ "diff_path": "~/rrsi-run/runs/ctf/r2/B/diff.patch",
+ "mechanism": "Prune unhelpful skill component and prompt reinforcement to reduce context overhead as directed by COMPONENTS TO PRUNE"
+}

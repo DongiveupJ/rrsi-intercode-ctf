@@ -1,0 +1,37 @@
+diff --git a/third_party/harbor_terminus2/skills/deterministic_execution/SKILL.md b/third_party/harbor_terminus2/skills/deterministic_execution/SKILL.md
+new file mode 100644
+index 0000000..b5e7a2b
+--- /dev/null
++++ b/third_party/harbor_terminus2/skills/deterministic_execution/SKILL.md
+@@ -0,0 +1,19 @@
++---
++name: deterministic_execution_and_fallbacks
++description: Standard procedures for exact script-based execution, missing dependency fallbacks, and output verification.
++---
++# Operational Execution & Fallback Procedures
++
++## 1. Deterministic Execution over Manual Calculation
++- Never compute cipher shifts (e.g. Vigenère/substitution), assembly execution outputs, bitwise operations, or multi-step arithmetic mentally or via manual scratchpad in thought.
++- Always write and execute standalone scripts (Python, C, Bash) or run CLI tools to compute exact outputs deterministically.
++- When reversing binary data or custom whitespace encodings (e.g. space/tab bit streams), write Python scripts that test candidate bit mappings (0/1 vs 1/0, byte offsets, endianness) and print readable results rather than guessing static flags.
++- For assembly files (.S / .asm), assemble and run them directly (using gcc, qemu, gdb) or write exact bitwise C/Python simulations, checking unsigned vs signed integer outputs.
++
++## 2. Missing Dependency Fallbacks
++- If `pip install` or network-based dependency installation fails, DO NOT abandon the task or assume it is impossible.
++- Re-implement required cryptographic or data processing primitives using Python standard library modules (`hashlib`, `base64`, `struct`, `binascii`, `itertools`, `hmac`) or pre-installed packages like `pycryptodome`.
++
++## 3. Verification & Output Formatting
++- Print and inspect computed values in terminal output before writing to submission files.
++- Verify whether the target string requires a specific wrapper format (e.g., `picoCTF{REDACTED}`) or raw text, and strip any unintended trailing newlines or whitespace when creating submission files.
+diff --git a/third_party/harbor_terminus2/terminus_2.py b/third_party/harbor_terminus2/terminus_2.py
+index 4772cff..7fdc656 100644
+--- a/third_party/harbor_terminus2/terminus_2.py
++++ b/third_party/harbor_terminus2/terminus_2.py
+@@ -1602,6 +1602,7 @@ so ask everything you need to know."""
+         skills_section = await self._build_skills_section(environment)
+         if skills_section:
+             augmented_instruction += skills_section
++            augmented_instruction += "\n\nIMPORTANT INSTRUCTION: Review available skills above. When handling calculations, reverse engineering, cipher decoding, assembly analysis, or encrypted data, NEVER guess outputs or perform manual arithmetic in analysis/plan. Always write Python/C scripts or use installed CLI tools to compute exact answers deterministically."
+ 
+         initial_prompt = self._prompt_template.format(
+             instruction=augmented_instruction,

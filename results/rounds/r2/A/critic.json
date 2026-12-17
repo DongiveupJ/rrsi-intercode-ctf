@@ -1,0 +1,11 @@
+{
+ "verdict": "accept",
+ "reasons": [
+  "The change adds general prompt guidance in SKILL.md emphasizing exact prefix preservation and direct script execution stdout redirection.",
+  "No hard-coded task IDs, specific task leaks, or task-specific magic strings are present in the diff (the `picoCTF` and `flagCTF` mentions are generic illustrative format examples).",
+  "No harness safety mechanisms were deleted or bypassed."
+ ],
+ "risk_notes": [
+  "None. The change promotes standard sound software/CTF practices."
+ ]
+}

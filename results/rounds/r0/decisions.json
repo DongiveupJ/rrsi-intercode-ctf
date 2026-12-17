@@ -1,0 +1,24 @@
+[
+ {
+  "variant": "A",
+  "admissible": false,
+  "reason": "cost rule failed: gain +0.0263 within delta 0.0526; shaped 0.0*dS - 15.0*dC + 0.5*nu = -12.3723 <= 0 (nu=0)",
+  "S": 0.8157894736842105,
+  "C": 115891.02631578948,
+  "delta_S": 0.02631578947368418,
+  "delta_C": 0.8248195840405221,
+  "novelty": 0,
+  "guards": []
+ },
+ {
+  "variant": "B",
+  "admissible": true,
+  "reason": "admissible: gain +0.0000 within delta 0.0526; shaped 0.0*dS - 15.0*dC + 0.5*nu = +9.7659 > 0 (nu=1)",
+  "S": 0.7894736842105263,
+  "C": 24277.605263157893,
+  "delta_S": 0.0,
+  "delta_C": -0.6177249356900393,
+  "novelty": 1,
+  "guards": []
+ }
+]

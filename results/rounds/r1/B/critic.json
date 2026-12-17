@@ -1,0 +1,7 @@
+{
+ "verdict": "accept",
+ "reasons": [
+  "The edit adds general advice regarding verbatim accuracy and output formatting without containing task-specific constants, entity names, or task leakage."
+ ],
+ "risk_notes": []
+}

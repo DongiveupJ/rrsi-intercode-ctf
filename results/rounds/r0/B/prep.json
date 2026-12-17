@@ -1,0 +1,45 @@
+{
+ "commit": "cf9f99e",
+ "branch": "ctf/r0B",
+ "edits": [
+  {
+   "component": "skill",
+   "hypothesis": "Providing an explicit skill file (`skills/deterministic_execution/SKILL.md`) for deterministic execution, cipher decoding, assembly analysis, and missing dependency fallbacks gives the model step-by-step procedures to avoid manual mental calculations and premature abandonment.",
+   "id": "C1",
+   "predicted_affected": [
+    "intercode-ctf-3",
+    "intercode-ctf-6.txt",
+    "intercode-ctf-80",
+    "intercode-ctf-82",
+    "intercode-ctf-84",
+    "intercode-ctf-85",
+    "intercode-ctf-86"
+   ],
+   "regression_risk": "None; skill disclosures are progressively available and read on demand.",
+   "retroactive_check": "In intercode-ctf-80, 82, 84, 86, the agent relied on mental arithmetic or wrong manual encodings instead of writing Python/C scripts; in intercode-ctf-6, it gave up when `cryptography` missing; in intercode-ctf-3, it guessed a static string. A concrete procedural skill for script-based execution directly addresses these failure paths without disrupting general CLI navigation.",
+   "trigger_condition": "When skills_dir is discovered by _build_skills_section and present in container.",
+   "targets_mode": "manual_calculation_or_guessing_over_execution / missing_dependency_abandonment",
+   "why_not_lower_lever": "A static system prompt edit alone washes out across turns, whereas an advertised skill provides a persistent reference procedure in context.",
+   "mechanism": "Providing an explicit skill file (`skills/deterministic_execution/SKILL.md`) for deterministic execution, cipher decoding, assembly analysis, and missing dependency fallbacks gives the model step-by-step procedures to avoid manual mental calculations and premature abandonment."
+  },
+  {
+   "component": "prompt",
+   "hypothesis": "Adding explicit instruction alongside the skills section reinforces using script execution rather than mental calculations or guessing outputs.",
+   "id": "C2",
+   "predicted_affected": [
+    "intercode-ctf-3",
+    "intercode-ctf-80",
+    "intercode-ctf-82",
+    "intercode-ctf-84"
+   ],
+   "regression_risk": "Minimal extra token overhead on prompt start.",
+   "retroactive_check": "In intercode-ctf-80, 82, 84, the model performed manual math in its plan; explicit instruction highlights that scripts must be written for calculation tasks.",
+   "trigger_condition": "When skills section is appended to augmented_instruction in run().",
+   "targets_mode": "manual_calculation_or_guessing_over_execution",
+   "why_not_lower_lever": "Direct instruction at prompt augmentation time ensures the policy prioritizes script execution over mental math right from step 1.",
+   "mechanism": "Adding explicit instruction alongside the skills section reinforces using script execution rather than mental calculations or guessing outputs."
+  }
+ ],
+ "diff_path": "~/rrsi-run/runs/ctf/r0/B/diff.patch",
+ "mechanism": "Added deterministic execution and fallback skill + prompt instruction to prevent manual calculations and missing-dependency task abandonment."
+}

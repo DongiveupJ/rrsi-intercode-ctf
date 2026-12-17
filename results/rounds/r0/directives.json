@@ -1,0 +1,25 @@
+{
+ "t": 0,
+ "b_t": 3,
+ "sigma_t": 0,
+ "tried": [],
+ "explore": {
+  "sigma": 0,
+  "untried": [
+   "prompt",
+   "control_flow",
+   "config",
+   "output_plumbing",
+   "context_mgmt",
+   "client_tool",
+   "skill",
+   "memory",
+   "subagent"
+  ],
+  "m_draft": 1,
+  "text": "Components not yet exercised in this run: ['prompt', 'control_flow', 'config', 'output_plumbing', 'context_mgmt', 'client_tool', 'skill', 'memory', 'subagent']. Not mandatory this round (sigma_t = 0), but evidence about them is still missing."
+ },
+ "prune_set": [],
+ "delta": 0.052632,
+ "S_star": 0.7894736842105263
+}

@@ -1,0 +1,26 @@
+{
+ "commit": "c8a48fc",
+ "branch": "ctf/r2A",
+ "edits": [
+  {
+   "component": "skill",
+   "hypothesis": "Adding explicit rules in the SKILL.md procedure against altering decoded flag prefixes and reinforcing direct output redirection from script/tool output to submission files will prevent prefix corruption (e.g. intercode-ctf-71) and mental calculation/guessing errors (e.g. intercode-ctf-74, 82, 85, 86).",
+   "id": "C1",
+   "predicted_affected": [
+    "intercode-ctf-71",
+    "intercode-ctf-74",
+    "intercode-ctf-82",
+    "intercode-ctf-85",
+    "intercode-ctf-86"
+   ],
+   "regression_risk": "Low risk; only clarifies preservation of verbatim output and exact prefixes in skill instructions.",
+   "retroactive_check": "(corrective) On intercode-ctf-71, the model decoded `flagCTF{REDACTED}` but manually changed `flagCTF` to `picoCTF` because the instructions mentioned picoCTF-style challenges. With this explicit rule, it will preserve the exact decoded prefix. On intercode-ctf-86/85, it will pipe/redirect output directly rather than typing guessed strings.\n(preservative) Standard CTF tasks that use `picoCTF` prefix will retain `picoCTF` since their decoded output naturally has `picoCTF`.\n(transfer) Generalizes across all terminal/CTF tasks where non-standard flag prefixes or exact output strings are required.",
+   "targets_mode": "incorrect_formatting_or_flag_wrapping / manual_calculation_or_guessing_over_execution",
+   "trigger_condition": "When the policy consults SKILL.md during CTF flag decoding, string manipulation, or script execution",
+   "why_not_lower_lever": "The skill lever was already established and accepted in H_0 round 0; updating its procedure content directly targets the failure mode without adding unbudgeted prompt or harness complexity.",
+   "mechanism": "Adding explicit rules in the SKILL.md procedure against altering decoded flag prefixes and reinforcing direct output redirection from script/tool output to submission files will prevent prefix corruption (e.g. intercode-ctf-71) and mental calculation/guessing errors (e.g. intercode-ctf-74, 82, 85, 86)."
+  }
+ ],
+ "diff_path": "~/rrsi-run/runs/ctf/r2/A/diff.patch",
+ "mechanism": "Refine SKILL.md to enforce verbatim prefix preservation and direct script-to-submission output piping."
+}

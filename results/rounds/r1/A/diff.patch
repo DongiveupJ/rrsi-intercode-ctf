@@ -7,7 +7,7 @@ index b5e7a2b..e7675cc 100644
  
  ## 3. Verification & Output Formatting
 -- Print and inspect computed values in terminal output before writing to submission files.
--- Verify whether the target string requires a specific wrapper format (e.g., `picoCTF{REDACTED}`) or raw text, and strip any unintended trailing newlines or whitespace when creating submission files.
+-- Verify whether the target string requires a specific wrapper format (e.g., `picoCTF{...}`) or raw text, and strip any unintended trailing newlines or whitespace when creating submission files.
 +- Print and inspect computed values in terminal output before writing to submission files. NEVER overwrite a submission file with guessed values or unverified script outputs.
 +- Preserve decoded strings and tokens EXACTLY as output by scripts or commands (never modify prefix casing, string prefixes, or internal characters unless explicitly instructed by task requirements).
 +- Verify whether the target string requires a specific wrapper format or raw text, and strip any unintended trailing newlines or whitespace when creating submission files.

@@ -2,6 +2,6 @@
  "verdict": "accept",
  "reasons": [],
  "risk_notes": [
-  "The change removes task-specific flag examples (like picoCTF{REDACTED}) and replaces them with general string preservation guidelines, eliminating task specialization leakage."
+  "The change removes task-specific flag examples (like picoCTF{...}) and replaces them with general string preservation guidelines, eliminating task specialization leakage."
  ]
 }

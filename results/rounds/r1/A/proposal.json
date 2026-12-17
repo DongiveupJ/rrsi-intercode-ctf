@@ -12,7 +12,7 @@
     "intercode-ctf-86"
    ],
    "regression_risk": "Low risk; only tightens output fidelity and prevents premature unverified writes.",
-   "retroactive_check": "Corrective: intercode-ctf-71 failed because the agent changed flagCTF{REDACTED} to picoCTF{REDACTED}; intercode-ctf-86 failed because it overwrote a valid flag with a guess before seeing script output. Preservative: does not restrict standard script creation or file inspection. Transfer: protects against string transformation errors across any flag format task.",
+   "retroactive_check": "Corrective: intercode-ctf-71 failed because the agent changed flagCTF{...} to picoCTF{...}; intercode-ctf-86 failed because it overwrote a valid flag with a guess before seeing script output. Preservative: does not restrict standard script creation or file inspection. Transfer: protects against string transformation errors across any flag format task.",
    "targets_mode": "incorrect_formatting_or_flag_wrapping",
    "trigger_condition": "When the policy reads the deterministic_execution skill procedures during solution verification.",
    "why_not_lower_lever": "Skill procedure guidance is already present and active; refining its specific guidelines for prefix handling and submission protection is the cleanest procedural fix.",
@@ -69,7 +69,7 @@
       "intercode-ctf-86"
      ],
      "regression_risk": "Low risk; only tightens output fidelity and prevents premature unverified writes.",
-     "retroactive_check": "Corrective: intercode-ctf-71 failed because the agent changed flagCTF{REDACTED} to picoCTF{REDACTED}; intercode-ctf-86 failed because it overwrote a valid flag with a guess before seeing script output. Preservative: does not restrict standard script creation or file inspection. Transfer: protects against string transformation errors across any flag format task.",
+     "retroactive_check": "Corrective: intercode-ctf-71 failed because the agent changed flagCTF{...} to picoCTF{...}; intercode-ctf-86 failed because it overwrote a valid flag with a guess before seeing script output. Preservative: does not restrict standard script creation or file inspection. Transfer: protects against string transformation errors across any flag format task.",
      "targets_mode": "incorrect_formatting_or_flag_wrapping",
      "trigger_condition": "When the policy reads the deterministic_execution skill procedures during solution verification.",
      "why_not_lower_lever": "Skill procedure guidance is already present and active; refining its specific guidelines for prefix handling and submission protection is the cleanest procedural fix.",
